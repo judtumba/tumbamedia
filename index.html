@@ -1,0 +1,81 @@
+<!DOCTYPE html> <html> <head> 
+    <title>TUMBAMedIA</title> <meta 
+    name="viewport" 
+    content="width=device-width, 
+    initial-scale=1"> <style>
+        body { font-family: 'Segoe UI', 
+        sans-serif; background: #eef2f3; 
+        margin: 0; padding: 20px; } 
+        .container { max-width: 500px; 
+        margin: auto; background: white; 
+        padding: 25px; border-radius: 20px; 
+        box-shadow: 0 10px 25px 
+        rgba(0,0,0,0.1); } h1 { color: 
+        #27ae60; text-align: center; 
+        margin-bottom: 5px; } p { 
+        text-align: center; color: #7f8c8d; 
+        margin-top: 0; } textarea { width: 
+        100%; border: 2px solid #ddd; 
+        border-radius: 12px; padding: 12px; 
+        font-size: 16px; box-sizing: 
+        border-box; transition: 0.3s; } 
+        textarea:focus { border-color: 
+        #27ae60; outline: none; }
+        button { width: 100%; background: 
+        #27ae60; color: white; border: 
+        none; padding: 15px; border-radius: 
+        12px; font-size: 18px; font-weight: 
+        bold; margin-top: 15px; cursor: 
+        pointer; }
+        #reponse { margin-top: 25px; 
+        #padding: 15px; background: 
+        ##f9f9f9; border-left: 5px solid 
+        ##27ae60; border-radius: 8px; 
+        #display: none; white-space: 
+        #pre-wrap; color: #2c3e50; }
+    </style> </head> <body> <div 
+    class="container">
+        <h1>TUMBAMedIA 🏥</h1> <p>Votre 
+        assistant de santé IA</p> <textarea 
+        id="sympts" rows="4" 
+        placeholder="Ex: J'ai mal à la tête 
+        et de la fièvre..."></textarea> 
+        <button id="btn" 
+        onclick="envoyer()">ANALYSER MON 
+        ÉTAT</button> <div 
+        id="reponse"></div>
+    </div> <script> async function 
+        envoyer() {
+            const sympts = 
+            document.getElementById('sympts').value; 
+            const resDiv = 
+            document.getElementById('reponse'); 
+            const btn = 
+            document.getElementById('btn');
+            
+            if(!sympts) return 
+            alert("Décrivez vos symptômes 
+            d'abord !");
+            
+            resDiv.style.display = "block"; 
+            resDiv.innerText = "Analyse en 
+            cours par l'IA..."; 
+            btn.disabled = true; 
+            btn.innerText = "Analyse..."; 
+            const response = await 
+            fetch('/analyser', {
+                method: 'POST', headers: 
+                {'Content-Type': 
+                'application/json'}, body: 
+                JSON.stringify({symptomes: 
+                sympts})
+            });
+            const data = await 
+            response.json(); 
+            resDiv.innerText = 
+            data.resultat; btn.disabled = 
+            false; btn.innerText = 
+            "ANALYSER MON ÉTAT";
+        }
+    </script> </body>
+</html>
